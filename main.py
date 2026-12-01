@@ -75,6 +75,9 @@ def R(b,w,k,s,q,d,a,e,p):
  if d<=0:return Q(b,w,k,s,q,a,e,p)
  g=G(b,w,k,s)
  if not g:return -M+p
+ if d<=8 and not any(x[2] for x in g):
+  v=V(b,w,k,s)
+  if v-100*d>=e:return e
  def o(x):
   f,t,cp,cr=x;u=f*32+t
   if x==m:return-1e5
