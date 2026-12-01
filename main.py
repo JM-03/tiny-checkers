@@ -1,14 +1,13 @@
-import json,os
-from urllib.request import urlopen,Request
+import json,os,urllib.request as u
 E=os.environ['MAKEFUN_ENV_URL']
 S=[-1]*128
 for q in range(32):
  r=q//4;f=q%4*2+r%2
  for d in range(4):
-  a=1-2*(d>1);b=d%2*2-1;x,y=r+a,f+b
+  x=r+1-2*(d>1);y=f+d%2*2-1
   if 0<=x<8 and 0<=y<8:S[q*4+d]=x*4+y//2
-P=bytes((0,9,5,9,1,1,1,0,2,6,6,3,5,8,8,4,7,11,11,8,12,15,15,11,16,17,17,17,1,1,1,0))
-W=bytes((0,6,9,3,6,12,9,3,6,12,15,9,12,18,15,9,9,15,18,12,9,15,12,6,3,9,12,6,3,9,12,6,3,9,6,0))
+P=[ord(c)-48 for c in'09591110266358847;;8<??;@AAA1110']
+W=[ord(c)-48 for c in'06936<936<?9<B?99?B<9?<639<639<6']
 T={};H=[0]*2048;Z=[0]*256;N=[0,0];M=1e5
 X=Exception
 def V(b,w,k,s):
@@ -17,13 +16,13 @@ def V(b,w,k,s):
   while m:
    l=m&-m;q=l.bit_length()-1;m^=l;p+=1;v+=g*(144+W[31-q if g<0 else q] if k>>q&1 else 99+P[31-q if g<0 else q])
  v+=v*(24-p)//96
- return v if s==0 else -v
+ return v*(1-2*s)
 def G(b,w,k,s):
  u=(b,w)[s];t=(w,b)[s];o=b|w;c=15<<28-28*s;f=2*s;O=[]
  def j(a,q,g,oc,tm,tk):
   n=0
   for d in range(f*(not g),4 if g else f+2):
-   m=S[q*4+d];l=S[m*4+d] if m>=0 else -1
+   m=S[q*4+d];l=S[m*4+d]if m>=0 else-1
    if l<0 or oc>>l&1:continue
    if not tm>>m&1:continue
    n=1;x=tk|1<<m
@@ -42,7 +41,7 @@ def G(b,w,k,s):
    if t>=0 and not o>>t&1:O.append((q,t,0,1 if not g and c>>t&1 else 0))
  return O
 def Y(b,w,k,s,q,f,t,p,c):
- a=(b&~(1<<f)|1<<t,w&~p) if s==0 else (b&~p,w&~(1<<f)|1<<t)
+ u=(b,w)[s]&~(1<<f)|1<<t;v=(w,b)[s]&~p;a=(u,v)if s==0 else(v,u)
  n=k&~p
  if k>>f&1:n=n&~(1<<f)|1<<t
  elif c:n|=1<<t
@@ -77,14 +76,12 @@ def R(b,w,k,s,q,d,a,e,p):
  g=G(b,w,k,s)
  if not g:return -M+p
  def o(x):
-  f,t,cp,cr=x
-  if x==m:return -10**5
-  v=0;c=cp
-  while c:
-   l=c&-c;c^=l;v+=100+50*(k>>(l.bit_length()-1)&1)
-  if v:return -10000-v-500*cr
-  if Z[p*2]==f*32+t or Z[p*2+1]==f*32+t:return -5000
-  return -H[s*1024+f*32+t]
+  f,t,cp,cr=x;u=f*32+t
+  if x==m:return-1e5
+  v=100*cp.bit_count()+50*(k&cp).bit_count()
+  if v:return-10000-v-500*cr
+  if Z[p*2]==u or Z[p*2+1]==u:return-5000
+  return-H[s<<10|u]
  g.sort(key=o);r=-M;F=3
  for f,t,cp,cr in g:
   v=-R(*Y(b,w,k,s,q,f,t,cp,cr),d-1,-e,-a,p+1)
@@ -92,25 +89,26 @@ def R(b,w,k,s,q,d,a,e,p):
   if v>=e:
    if abs(e)<M-500:T[z]=(d,2,e,m)
    if not cp:
-    Z[p*2+1]=Z[p*2];Z[p*2]=f*32+t;H[s*1024+f*32+t]+=d*d
+    u=f*32+t;Z[p*2+1]=Z[p*2];Z[p*2]=u;H[s<<10|u]+=d*d
    return e
   if v>a:a=v;F=1
  if abs(r)<M-500:T[z]=(d,F,r,m)
  return r
-def D(q):return 'abcdefgh'[q%4*2+(q//4)%2]+str(q//4+1)
+D=lambda q:'abcdefgh'[q%4*2+q//4%2]+str(q//4+1)
 def F(b,w,k,s,f,t,cp,L):
- if not cp:return D(f)+D(t)
+ a=D(f);z=D(t)
+ if not cp:return a+z
  p=[f];c=f;r=cp;o=b|w
  while r:
   for d in range(4):
-   m=S[c*4+d];l=S[m*4+d] if m>=0 else -1
+   m=S[c*4+d];l=S[m*4+d]if m>=0 else-1
    if l>=0 and r>>m&1 and not o>>l&1:
     p.append(l);r&=~(1<<m);o&=~(1<<m);c=l;break
   else:break
  x=''.join(map(D,p))
  if x in L:return x
  for y in L:
-  if y[:2]==D(f) and y[-2:]==D(t) and len(y)//2-1==cp.bit_count():return y
+  if y[:2]==a and y[-2:]==z and len(y)//2-1==cp.bit_count():return y
  return x
 def C(b,w,k,s,q,L,n):
  N[1]=20000-10000*(n>119)-5000*(n>239)
@@ -118,26 +116,25 @@ def C(b,w,k,s,q,L,n):
  if len(g)==1:
   f,t,cp,cr=g[0];return F(b,w,k,s,f,t,cp,L)
  N[0]=0;B0=g[0]
+ g.sort(key=lambda x:-x[2].bit_count()*2-x[3])
  try:
   for d in range(1,13):
-   c=None;v=a=-M;e=M
-   for f,t,cp,cr in sorted(g,key=lambda x:-x[2].bit_count()*2-x[3]):
+   c=0;a=-M;e=M
+   for f,t,cp,cr in g:
     u=-R(*Y(b,w,k,s,q,f,t,cp,cr),d-1,-e,-a,1)
-    if u>v:v=u;c=(f,t,cp,cr)
-    a=max(a,u)
+    if u>a:a=u;c=(f,t,cp,cr)
    if c:B0=c
  except X:pass
  f,t,cp,cr=B0
  return F(b,w,k,s,f,t,cp,L)
 def U(p,y):
- q=Request(E+p,data=json.dumps(y).encode())
- with urlopen(q) as r:return json.load(r)
+ with u.urlopen(E+p,json.dumps(y).encode())as r:return json.load(r)
 def A(s):
  t,u,v=s.split();b=w=k=0
  for i,c in enumerate(t):
   if c!='.':
    m=1<<i
-   if c in 'bB':b|=m
+   if c in'bB':b|=m
    else:w|=m
    if c.isupper():k|=m
  return b,w,k,u=='w',int(v)
