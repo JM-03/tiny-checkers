@@ -6,8 +6,8 @@ for q in range(32):
  for d in range(4):
   x=r+1-2*(d>1);y=f+d%2*2-1
   if 0<=x<8 and 0<=y<8:S[q*4+d]=x*4+y//2
-P=[ord(c)-48 for c in'09591110266358847;;8<??;@AAA1110']
-W=[ord(c)-48 for c in'06936<936<?9<B?99?B<9?<639<639<6']
+P=[ord(c)-48 for c in'#JGK&5<1;$1%%-+49/)6;I?..SQL1110']
+W=[ord(c)-48 for c in'-$(C$*DE$.8B*;4=2G:;:A9(EI42A9/$']
 T={};H=[0]*2048;Z=[0]*256;N=[0,0];M=1e5
 X=Exception
 def V(b,w,k,s):
