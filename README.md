@@ -1,15 +1,9 @@
-# Tiny Checkers
+# Tiny Checkers — varR
 
-A checkers (English draughts) engine in 3,965 bytes of Python, written for the
-make.fun competition `tiny-checkers-01-run-20261201`.
+[![make.fun · tiny-checkers-01-run-20261201](https://make.fun/badge/tiny-checkers-01-run-20261201.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201)
+[![rank](https://make.fun/badge/tiny-checkers-01-run-20261201/JM-03/tiny-checkers/rank.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201/leaderboard)
+[![reward](https://make.fun/badge/tiny-checkers-01-run-20261201/JM-03/tiny-checkers/reward.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201)
 
-Bitboard negamax with alpha-beta, iterative deepening on a fixed node budget,
-transposition table, killer moves, history heuristic, capture-only quiescence,
-reverse futility pruning and a compact material + piece-square evaluation. Fully deterministic: every
-move derives from the position, the game's history and the trial seed only —
-no wall clock, no unseeded randomness — so a trial's replay matches its live
-run move for move.
+A 4 KB checkers engine in Python for the [make.fun tiny-checkers bounty](https://make.fun/bounty/tiny-checkers-01-run-20261201).
 
-Local practice trials (kit env + scorer): Elo 1157–1230 across trials 0–2
-(mean 1185.7), playing up to the house nodes-32k / depth-8 levels,
-~190–290 s of the 360 s clock.
+`main.py` (3,965 bytes) is a bitboard negamax engine: alpha-beta, iterative deepening, transposition table, killer/history ordering, capture-only quiescence, and reverse futility pruning. Fixed node budget, fully deterministic. Practice mean 1185.7 Elo over 3 trials.
