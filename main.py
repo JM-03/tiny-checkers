@@ -14,7 +14,7 @@ def V(b,w,k,s):
  v=0;p=0
  for m,g in((b,1),(w,-1)):
   while m:
-   l=m&-m;q=l.bit_length()-1;m^=l;p+=1;v+=g*(144+W[31-q if g<0 else q] if k>>q&1 else 99+P[31-q if g<0 else q])
+   l=m&-m;q=l.bit_length()-1;m^=l;p+=1;i=31-q if g<0 else q;v+=g*(144+W[i] if k>>q&1 else 99+P[i])
  v+=v*(24-p)//96
  return v*(1-2*s)
 def G(b,w,k,s):
@@ -83,7 +83,7 @@ def R(b,w,k,s,q,d,a,e,p):
   if x==m:return-1e5
   v=100*cp.bit_count()+50*(k&cp).bit_count()
   if v:return-10000-v-500*cr
-  if Z[p*2]==u or Z[p*2+1]==u:return-5000
+  if u==Z[p*2]or u==Z[p*2+1]:return-5000
   return-H[s<<10|u]
  g.sort(key=o);r=-M;F=3
  for f,t,cp,cr in g:
